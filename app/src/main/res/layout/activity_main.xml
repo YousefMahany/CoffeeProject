@@ -103,7 +103,7 @@
                     app:layout_constraintTop_toTopOf="parent"
                     app:layout_constraintVertical_bias="0.0"
                     app:shapeAppearanceOverlay="@style/CircleCornerImageView"
-                    tools:srcCompat="@tools:sample/backgrounds/scenic"/>
+                    tools:srcCompat="@tools:sample/backgrounds/scenic" />
 
                 <ProgressBar
                     android:id="@+id/progressBarBanner"

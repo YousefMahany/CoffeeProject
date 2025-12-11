@@ -34,7 +34,7 @@ class MainActivity : AppCompatActivity() {
                 this@MainActivity, LinearLayoutManager.HORIZONTAL, false
             )
             binding.categoryView.adapter= CategoryAdapter(it)
-            binding.progressBarBanner.visibility = android.view.View.GONE
+            binding.progressBarCategory.visibility = android.view.View.GONE
         }
         viewModel.loadCategory()
     }
@@ -43,7 +43,7 @@ class MainActivity : AppCompatActivity() {
         binding.progressBarBanner.visibility = android.view.View.VISIBLE
         viewModel.loadBanner().observeForever {
             Glide.with(this@MainActivity)
-                .load(it[0].Url)
+                .load(it[0].url)
                 .into(binding.banner)
             binding.progressBarBanner.visibility = android.view.View.GONE
         }
