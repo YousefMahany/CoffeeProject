@@ -1,0 +1,20 @@
+package com.example.cofeeproject.ViewModel
+
+import androidx.lifecycle.LiveData
+import androidx.lifecycle.ViewModel
+import com.example.cofeeproject.Domain.BannerModel
+import com.example.cofeeproject.Domain.CategoryModel
+import com.example.cofeeproject.Repository.MainRepository
+
+class MainViewModel: ViewModel() {
+    private val repository = MainRepository()
+
+    fun loadBanner(): LiveData<MutableList<BannerModel>>{
+        return repository.loadBanner()
+    }
+
+    fun loadCategory(): LiveData<MutableList<CategoryModel>>
+    {
+        return repository.loadCategory()
+    }
+}

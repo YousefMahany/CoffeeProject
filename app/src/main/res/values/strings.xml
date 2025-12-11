@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">CofeeProject</string>
+    <string name="choice_your_nfavorite_coffee">Choice Your\nFavorite Coffee</string>
+    <string name="get_started">Get Started</string>
+</resources>
