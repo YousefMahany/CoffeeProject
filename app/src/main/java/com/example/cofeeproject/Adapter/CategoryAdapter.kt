@@ -1,11 +1,14 @@
 package com.example.cofeeproject.Adapter
 
 import android.content.Context
+import android.content.Intent
 import android.os.Handler
 import android.os.Looper
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
+import com.example.cofeeproject.Activity.ItemsListActivity
 import com.example.cofeeproject.Domain.CategoryModel
 import com.example.cofeeproject.R
 import com.example.cofeeproject.databinding.ViewholderCategoryBinding
@@ -41,7 +44,11 @@ RecyclerView.Adapter<CategoryAdapter.Viewholder>(){
             notifyItemChanged(selectedPosition)
 
             Handler(Looper.getMainLooper()).postDelayed({
-
+                val intent = Intent(context, ItemsListActivity::class.java).apply {
+                    putExtra("id",item.id.toString())
+                    putExtra("title",item.title)
+                }
+                ContextCompat.startActivity(context,intent,null)
             }, 500)
         }
 
