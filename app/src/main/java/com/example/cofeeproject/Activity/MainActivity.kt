@@ -5,15 +5,17 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.bumptech.glide.Glide
 import com.example.cofeeproject.Adapter.CategoryAdapter
+import com.example.cofeeproject.Adapter.PopularAdapter
 import com.example.cofeeproject.R
 import com.example.cofeeproject.ViewModel.MainViewModel
 import com.example.cofeeproject.databinding.ActivityMainBinding
 import com.example.cofeeproject.databinding.ActivitySplashBinding
-import com.google.firebase.database.core.view.View
-
+//import com.google.firebase.database.core.view.View
+import android.view.View
 class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
     private val viewModel = MainViewModel()
@@ -25,6 +27,17 @@ class MainActivity : AppCompatActivity() {
 
         initBanner()
         initCategory()
+        initPopular()
+    }
+
+    private fun initPopular() {
+        binding.progressBarPopular.visibility= View.VISIBLE
+        viewModel.loadPopular().observeForever {
+            binding.recyclerViewPopular.layoutManager= GridLayoutManager(this,2)
+            binding.recyclerViewPopular.adapter= PopularAdapter(it)
+            binding.progressBarPopular.visibility= View.GONE
+        }
+        viewModel.loadPopular()
     }
 
     private fun initCategory() {

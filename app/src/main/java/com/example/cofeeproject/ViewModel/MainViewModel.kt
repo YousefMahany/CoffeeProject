@@ -4,6 +4,7 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.ViewModel
 import com.example.cofeeproject.Domain.BannerModel
 import com.example.cofeeproject.Domain.CategoryModel
+import com.example.cofeeproject.Domain.ItemsModel
 import com.example.cofeeproject.Repository.MainRepository
 
 class MainViewModel: ViewModel() {
@@ -17,4 +18,9 @@ class MainViewModel: ViewModel() {
     {
         return repository.loadCategory()
     }
+    fun loadPopular(): LiveData<MutableList<ItemsModel>>
+    {
+        return repository.loadPopular()
+    }
+
 }
