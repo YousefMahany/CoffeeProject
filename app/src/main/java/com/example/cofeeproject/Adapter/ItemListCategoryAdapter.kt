@@ -1,10 +1,12 @@
 package com.example.cofeeproject.Adapter
 
 import android.content.Context
+import android.content.Intent
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
+import com.example.cofeeproject.Activity.DetailActivity
 import com.example.cofeeproject.Domain.ItemsModel
 import com.example.cofeeproject.databinding.ViewholdPopularBinding
 import com.example.cofeeproject.databinding.ViewholderItemListBinding
@@ -36,7 +38,9 @@ class ItemListCategoryAdapter(var items: MutableList<ItemsModel>) :
             .load(items[position].picUrl[0])
             .into(holder.binding.pic)
         holder.itemView.setOnClickListener {
-            //todo
+            val intent= Intent(context, DetailActivity::class.java)
+            intent.putExtra("object",items[position])
+            context.startActivity(intent)
         }
     }
 
